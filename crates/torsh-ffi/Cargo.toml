@@ -35,7 +35,7 @@ test = false
 default = ["python", "nn", "optim", "data"]
 # python: enables pyo3/numpy/scirs2-numpy for Python extension module
 python = ["dep:pyo3", "dep:numpy", "dep:scirs2-numpy"]
-extension-module = ["python", "pyo3/extension-module", "pyo3/abi3-py38"]
+extension-module = ["python", "pyo3/extension-module", "pyo3/abi3-py39"]
 nn = ["torsh-nn"]
 optim = ["torsh-optim"]
 data = ["torsh-data"]

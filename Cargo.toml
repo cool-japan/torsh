@@ -131,25 +131,25 @@ torsh-benches = { version = "0.2.1", path = "crates/torsh-benches" }
 # NOTE: scirs2 meta crate removed to speed up compilation - use specific sub-crates instead
 # NOTE: SciRS2 0.1.1 now includes OxiBLAS 0.1.2 (optimized BLAS/LAPACK) and OxiCode (modern serialization)
 # NOTE: GPU migrated off scirs2-core onto oxicuda (see oxicuda-backend below); "gpu" feature removed.
-scirs2-core = { version = "0.6.5", features = ["simd", "parallel", "memory_management", "serialization", "oxicode", "oxiblas-blas", "oxiblas-lapack", "oxiblas-ndarray", "validation", "types", "random"] }
-scirs2-autograd = { version = "0.6.5" }
-scirs2-special = { version = "0.6.5" }
-scirs2-sparse = { version = "0.6.5" }
-scirs2-optimize = { version = "0.6.5" }
-scirs2-signal = { version = "0.6.5" }
-scirs2-fft = { version = "0.6.5" }
+scirs2-core = { version = "0.6.6", features = ["simd", "parallel", "memory_management", "serialization", "oxicode", "oxiblas-blas", "oxiblas-lapack", "oxiblas-ndarray", "validation", "types", "random"] }
+scirs2-autograd = { version = "0.6.6" }
+scirs2-special = { version = "0.6.6" }
+scirs2-sparse = { version = "0.6.6" }
+scirs2-optimize = { version = "0.6.6" }
+scirs2-signal = { version = "0.6.6" }
+scirs2-fft = { version = "0.6.6" }
 # Additional SciRS2 crates for comprehensive integration
-scirs2-cluster = { version = "0.6.5" }
-scirs2-datasets = { version = "0.6.5" }
-scirs2-graph = { version = "0.6.5" }
-scirs2-metrics = { version = "0.6.5" }
-scirs2-series = { version = "0.6.5" }
-scirs2-spatial = { version = "0.6.5" }
-scirs2-stats = { version = "0.6.5" }
-scirs2-text = { version = "0.6.5" }
-scirs2-vision = { version = "0.6.5" }
-scirs2-linalg = { version = "0.6.5" }
-scirs2-neural = { version = "0.6.5" }
+scirs2-cluster = { version = "0.6.6" }
+scirs2-datasets = { version = "0.6.6" }
+scirs2-graph = { version = "0.6.6" }
+scirs2-metrics = { version = "0.6.6" }
+scirs2-series = { version = "0.6.6" }
+scirs2-spatial = { version = "0.6.6" }
+scirs2-stats = { version = "0.6.6" }
+scirs2-text = { version = "0.6.6" }
+scirs2-vision = { version = "0.6.6" }
+scirs2-linalg = { version = "0.6.6" }
+scirs2-neural = { version = "0.6.6" }
 # OptiRS - REMOVED: zero use sites in torsh-optim/src (verified). Removing it also
 # drops a duplicate SciRS2 0.4.4 stack + ndarray 0.15 + oxiarc 0.2.8 (dep minimization).
 # polars = { version = "0.48", features = ["lazy"] }  # REMOVED: COOLJAPAN policy - torsh-data now uses csv crate instead (lighter and policy-compliant)
@@ -205,9 +205,9 @@ indexmap = { version = "2.14", features = ["serde"] }
 
 # FFI
 # libc = "0.2"  # REMOVED: Pure Rust (SciRS2 ecosystem) - replaced with sysinfo
-pyo3 = { version = "0.29.0" }
-numpy = "0.29"
-scirs2-numpy = { version = "0.6.5", default-features = false }  # SciRS2-compatible numpy bindings
+pyo3 = { version = "0.30.1" }
+numpy = "0.30"
+scirs2-numpy = { version = "0.6.6", default-features = false }  # SciRS2-compatible numpy bindings
 
 # Additional utilities
 hostname = "0.4"
@@ -330,7 +330,7 @@ objc2-metal = "0.3"
 objc2-metal-performance-shaders = "0.3"
 itertools = "0.15"
 walkdir = "2.5"
-pyo3-build-config = { version = "0.29", features = ["resolve-config"] }
+pyo3-build-config = { version = "0.30", features = ["resolve-config"] }
 clap_complete = "4.6"
 # Maintained pure-Rust YAML (serde_yaml fork); replaces unmaintained serde_yaml.
 serde_norway = "0.9"

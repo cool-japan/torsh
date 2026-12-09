@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.2.1] - Unreleased
 
+### Changed
+- SciRS2 0.6.6; PyO3 0.30 / rust-numpy 0.30 migration
+
 ## [0.2.0] - 2026-08-14
 
 This release combines the Python-bindings & correctness work with a broad

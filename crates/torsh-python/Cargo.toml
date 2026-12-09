@@ -48,7 +48,7 @@ parking_lot = { workspace = true }
 
 [features]
 default = []
-extension-module = ["pyo3/extension-module", "pyo3/abi3-py38"]
+extension-module = ["pyo3/extension-module", "pyo3/abi3-py39"]
 
 [build-dependencies]
 pyo3-build-config = { workspace = true }
