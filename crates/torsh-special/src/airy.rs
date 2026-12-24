@@ -155,7 +155,7 @@ fn airy_bi_prime_scalar(x: f64) -> f64 {
 // Asymptotic expansions for large positive x
 
 fn airy_ai_asymptotic_positive(x: f64) -> f64 {
-    let xi = (2.0 / 3.0) * x.powf(1.5);
+    let xi = (2.0 / 3.0) * (x * x.sqrt());
     let sqrt_pi = PI.sqrt();
     let x_fourth = x.powf(0.25);
 
@@ -169,7 +169,7 @@ fn airy_ai_asymptotic_positive(x: f64) -> f64 {
 }
 
 fn airy_bi_asymptotic_positive(x: f64) -> f64 {
-    let xi = (2.0 / 3.0) * x.powf(1.5);
+    let xi = (2.0 / 3.0) * (x * x.sqrt());
     let sqrt_pi = PI.sqrt();
     let x_fourth = x.powf(0.25);
 
@@ -186,7 +186,7 @@ fn airy_bi_asymptotic_positive(x: f64) -> f64 {
 
 fn airy_ai_asymptotic_negative(x: f64) -> f64 {
     let abs_x = x.abs();
-    let xi = (2.0 / 3.0) * abs_x.powf(1.5);
+    let xi = (2.0 / 3.0) * (abs_x * abs_x.sqrt());
     let sqrt_pi = PI.sqrt();
     let x_fourth = abs_x.powf(0.25);
 
@@ -198,7 +198,7 @@ fn airy_ai_asymptotic_negative(x: f64) -> f64 {
 
 fn airy_bi_asymptotic_negative(x: f64) -> f64 {
     let abs_x = x.abs();
-    let xi = (2.0 / 3.0) * abs_x.powf(1.5);
+    let xi = (2.0 / 3.0) * (abs_x * abs_x.sqrt());
     let sqrt_pi = PI.sqrt();
     let _x_fourth = abs_x.powf(0.25);
 
@@ -289,7 +289,7 @@ fn airy_bi_series(x: f64) -> f64 {
 // Derivative implementations
 
 fn airy_ai_prime_asymptotic_positive(x: f64) -> f64 {
-    let xi = (2.0 / 3.0) * x.powf(1.5);
+    let xi = (2.0 / 3.0) * (x * x.sqrt());
     let sqrt_pi = PI.sqrt();
 
     let exp_term = (-xi).exp();
@@ -299,7 +299,7 @@ fn airy_ai_prime_asymptotic_positive(x: f64) -> f64 {
 }
 
 fn airy_bi_prime_asymptotic_positive(x: f64) -> f64 {
-    let xi = (2.0 / 3.0) * x.powf(1.5);
+    let xi = (2.0 / 3.0) * (x * x.sqrt());
     let sqrt_pi = PI.sqrt();
 
     let exp_term = xi.exp();
@@ -310,7 +310,7 @@ fn airy_bi_prime_asymptotic_positive(x: f64) -> f64 {
 
 fn airy_ai_prime_asymptotic_negative(x: f64) -> f64 {
     let abs_x = x.abs();
-    let xi = (2.0 / 3.0) * abs_x.powf(1.5);
+    let xi = (2.0 / 3.0) * (abs_x * abs_x.sqrt());
     let sqrt_pi = PI.sqrt();
 
     let prefactor = abs_x.sqrt() / sqrt_pi;
@@ -321,7 +321,7 @@ fn airy_ai_prime_asymptotic_negative(x: f64) -> f64 {
 
 fn airy_bi_prime_asymptotic_negative(x: f64) -> f64 {
     let abs_x = x.abs();
-    let xi = (2.0 / 3.0) * abs_x.powf(1.5);
+    let xi = (2.0 / 3.0) * (abs_x * abs_x.sqrt());
     let sqrt_pi = PI.sqrt();
 
     let prefactor = abs_x.sqrt() / sqrt_pi;
