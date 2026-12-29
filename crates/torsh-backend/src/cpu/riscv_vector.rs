@@ -553,39 +553,34 @@ unsafe fn riscv_vector_dot_f32(a: *const f32, b: *const f32, len: usize) -> f32 
     // RISC-V Vector Extension dot product implementation
     use std::arch::asm;
 
-    let mut sum = 0.0f32;
-    let mut i = 0;
-
-    while i < len {
-        let vl: usize;
-
-        // Set vector length for this iteration
-        asm!(
-            "vsetvli {vl}, {len}, e32, m1, ta, ma",
-            vl = out(reg) vl,
-            len = in(reg) len - i,
-            options(pure, nomem, nostack),
-        );
-
-        // Perform vectorized multiply and accumulate
-        asm!(
-            "vle32.v v0, ({a})",      // Load from a
-            "vle32.v v1, ({b})",      // Load from b
-            "vfmul.vv v2, v0, v1",    // Vector multiply
-            "vfredosum.vs v3, v2, v3", // Ordered sum reduction
-            a = in(reg) a.add(i),
-            b = in(reg) b.add(i),
-            options(nostack),
-        );
-
-        i += vl;
-    }
-
-    // Extract the final sum from the vector register
+    let sum: f32;
     asm!(
+        "vsetivli zero, 1, e32, m1, ta, ma",
+        "vmv.s.x v3, zero",
+        "1:",
+        "beqz {len}, 2f",
+        "vsetvli {vl}, {len}, e32, m1, ta, ma",
+        "vle32.v v0, ({a})",
+        "vle32.v v1, ({b})",
+        "vfmul.vv v2, v0, v1",
+        "vfredosum.vs v3, v2, v3",
+        "sub {len}, {len}, {vl}",
+        "slli {vl}, {vl}, 2",
+        "add {a}, {a}, {vl}",
+        "add {b}, {b}, {vl}",
+        "j 1b",
+        "2:",
         "vfmv.f.s {sum}, v3",
+        a = inout(reg) a => _,
+        b = inout(reg) b => _,
+        len = inout(reg) len => _,
+        vl = out(reg) _,
         sum = out(freg) sum,
-        options(pure, nomem, nostack),
+        out("v0") _,
+        out("v1") _,
+        out("v2") _,
+        out("v3") _,
+        options(readonly, nostack),
     );
 
     sum
@@ -731,39 +726,34 @@ unsafe fn riscv_vector_dot_f64(a: *const f64, b: *const f64, len: usize) -> f64 
     // RISC-V Vector Extension f64 dot product implementation
     use std::arch::asm;
 
-    let mut sum = 0.0f64;
-    let mut i = 0;
-
-    while i < len {
-        let vl: usize;
-
-        // Set vector length for this iteration
-        asm!(
-            "vsetvli {vl}, {len}, e64, m1, ta, ma",
-            vl = out(reg) vl,
-            len = in(reg) len - i,
-            options(pure, nomem, nostack),
-        );
-
-        // Perform vectorized multiply and accumulate
-        asm!(
-            "vle64.v v0, ({a})",      // Load from a
-            "vle64.v v1, ({b})",      // Load from b
-            "vfmul.vv v2, v0, v1",    // Vector multiply
-            "vfredosum.vs v3, v2, v3", // Ordered sum reduction
-            a = in(reg) a.add(i),
-            b = in(reg) b.add(i),
-            options(nostack),
-        );
-
-        i += vl;
-    }
-
-    // Extract the final sum from the vector register
+    let sum: f64;
     asm!(
+        "vsetivli zero, 1, e64, m1, ta, ma",
+        "vmv.s.x v3, zero",
+        "1:",
+        "beqz {len}, 2f",
+        "vsetvli {vl}, {len}, e64, m1, ta, ma",
+        "vle64.v v0, ({a})",
+        "vle64.v v1, ({b})",
+        "vfmul.vv v2, v0, v1",
+        "vfredosum.vs v3, v2, v3",
+        "sub {len}, {len}, {vl}",
+        "slli {vl}, {vl}, 3",
+        "add {a}, {a}, {vl}",
+        "add {b}, {b}, {vl}",
+        "j 1b",
+        "2:",
         "vfmv.f.s {sum}, v3",
+        a = inout(reg) a => _,
+        b = inout(reg) b => _,
+        len = inout(reg) len => _,
+        vl = out(reg) _,
         sum = out(freg) sum,
-        options(pure, nomem, nostack),
+        out("v0") _,
+        out("v1") _,
+        out("v2") _,
+        out("v3") _,
+        options(readonly, nostack),
     );
 
     sum
