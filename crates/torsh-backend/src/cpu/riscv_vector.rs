@@ -555,8 +555,8 @@ unsafe fn riscv_vector_dot_f32(a: *const f32, b: *const f32, len: usize) -> f32 
 
     let sum: f32;
     asm!(
-        "vsetvli zero, x0, e32, m1, ta, ma",
-        "vmv.v.x v3, zero",
+        "vsetivli zero, 1, e32, m1, ta, ma",
+        "vmv.s.x v3, zero",
         "1:",
         "beqz {len}, 2f",
         "vsetvli {vl}, {len}, e32, m1, ta, ma",
@@ -728,8 +728,8 @@ unsafe fn riscv_vector_dot_f64(a: *const f64, b: *const f64, len: usize) -> f64 
 
     let sum: f64;
     asm!(
-        "vsetvli zero, x0, e64, m1, ta, ma",
-        "vmv.v.x v3, zero",
+        "vsetivli zero, 1, e64, m1, ta, ma",
+        "vmv.s.x v3, zero",
         "1:",
         "beqz {len}, 2f",
         "vsetvli {vl}, {len}, e64, m1, ta, ma",
